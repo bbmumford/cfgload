@@ -298,9 +298,6 @@ type BytesOptions struct {
 	// is handed.
 	PublicKeys []string
 
-	// Validator is called after parsing, beside the type's own Validate.
-	Validator func(target interface{}) error
-
 	// Judge decides each verified document, as Load's Judge does: its header,
 	// the key it verified under and the decoded value. Required.
 	Judge func(Verified) error
@@ -354,11 +351,6 @@ func LoadBytes(target interface{}, data []byte, opts BytesOptions) error {
 	}
 	if validator, ok := v.(interface{ Validate() error }); ok {
 		if err := validator.Validate(); err != nil {
-			return fmt.Errorf("validation failed: %w", err)
-		}
-	}
-	if opts.Validator != nil {
-		if err := opts.Validator(v); err != nil {
 			return fmt.Errorf("validation failed: %w", err)
 		}
 	}
