@@ -46,10 +46,6 @@ type LoadOptions struct {
 	// read through envreq as an optional requirement.
 	EnvLookup EnvLookup
 
-	// Validator is called after parsing to validate the configuration
-	// If nil, no validation is performed (use type's Validate() method manually)
-	Validator func(target interface{}) error
-
 	// Judge is handed each verified document before Load commits it (Verified:
 	// its header, the key its signature verified under and the decoded,
 	// validated value). An error refuses the document: Load returns it with the
@@ -231,11 +227,6 @@ func loadValue(target interface{}, opts LoadOptions, fresh, allowFallback bool) 
 		if fillErr := FillFromEnv(v, opts.EnvLookup); fillErr != nil {
 			return reflect.Value{}, fmt.Errorf("fetch failed and env fallback failed: fetch=%v, env=%w", err, fillErr)
 		}
-		if opts.Validator != nil {
-			if valErr := opts.Validator(v); valErr != nil {
-				return reflect.Value{}, fmt.Errorf("env config validation failed: %w", valErr)
-			}
-		}
 		if validator, ok := v.(interface{ Validate() error }); ok {
 			if err := validator.Validate(); err != nil {
 				return reflect.Value{}, fmt.Errorf("env config validation failed: %w", err)
@@ -270,13 +261,6 @@ func loadValue(target interface{}, opts LoadOptions, fresh, allowFallback bool) 
 	// Automatically call Validate() if the type implements it
 	if validator, ok := v.(interface{ Validate() error }); ok {
 		if err := validator.Validate(); err != nil {
-			return reflect.Value{}, fmt.Errorf("validation failed: %w", err)
-		}
-	}
-
-	// Legacy: Validate if external validator provided (deprecated, use type's Validate() method)
-	if opts.Validator != nil {
-		if err := opts.Validator(v); err != nil {
 			return reflect.Value{}, fmt.Errorf("validation failed: %w", err)
 		}
 	}

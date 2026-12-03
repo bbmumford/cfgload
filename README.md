@@ -263,7 +263,6 @@ type LoadOptions struct {
     AllowEnvFallback bool                         // Fall back to env vars on fetch failure
     EnvLoader        func(target interface{}) error // Populate target from env vars
     EnvLookup        EnvLookup                    // Reads env-tagged settings (default: envreq)
-    Validator        func(target interface{}) error // External validator (deprecated)
     Judge            func(Verified) error         // Decides each verified document before it is committed
     EnableReload     bool                         // Enable periodic reloading
     ReloadInterval   time.Duration                // Reload frequency (default: 5m)
