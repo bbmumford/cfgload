@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/bbmumford/cfgload/compare/v0.2.0...v0.3.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* remove LoadOptions.Validator, the deprecated external validator
+
+### Code Refactoring
+
+* remove LoadOptions.Validator, the deprecated external validator ([622b8bb](https://github.com/bbmumford/cfgload/commit/622b8bbcc817e55d2a54bcf30d1f94f518900c6d))
+
 ## [0.2.0](https://github.com/bbmumford/cfgload/compare/v0.1.0...v0.2.0) (2026-11-25)
 
 
