@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/bbmumford/cfgload/compare/v0.3.0...v0.4.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* remove BytesOptions.Validator; LoadBytes validates through the type's Validate method and the Judge
+
+### Code Refactoring
+
+* remove BytesOptions.Validator; LoadBytes validates through the type's Validate method and the Judge ([8b58e2d](https://github.com/bbmumford/cfgload/commit/8b58e2d899a74c7af99b25092868d30058413eb3))
+
 ## [0.3.0](https://github.com/bbmumford/cfgload/compare/v0.2.0...v0.3.0) (2026-12-03)
 
 
